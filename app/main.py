@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from redis import Redis
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
+from app.docs_access import LocalDocsMiddleware
 
 from app.database.config import create_db_and_tables
 from app.logger import logger
@@ -85,7 +86,7 @@ app.add_middleware(
     ttl_seconds=SESSION_TTL_SECONDS,
     cookie_secure=SESSION_COOKIE_SECURE,
 )
-
+app.add_middleware(LocalDocsMiddleware)
 # Include routes
 app.include_router(todo_router)
 

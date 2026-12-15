@@ -12,6 +12,7 @@ dependencies = [
     "itsdangerous>=2.2.0",
     "lint>=1.2.1",
     "psycopg2-binary>=2.9.13",
+    "pymysql>=1.2.4",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
     "python-dotenv>=1.2.3",
@@ -55,3 +56,8 @@ disable = [
 
 [tool.pylint.format]
 max-line-length = 120
+
+[tool.uv.workspace]
+members = [
+    "app",
+]
